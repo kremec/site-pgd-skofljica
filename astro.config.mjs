@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://www.pgd-skofljica.si",
   integrations: [sitemap()],
+  build: { inlineStylesheets: "always" },
 
   vite: {
     plugins: [tailwindcss()],

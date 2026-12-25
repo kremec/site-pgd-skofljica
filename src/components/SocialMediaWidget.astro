@@ -1,11 +1,17 @@
-<div class="mt-4 w-full" data-social-feed>
+---
+import { FACEBOOK_URL } from "@/const/names";
+---
+
+<div class="mt-4 w-full" data-social-feed data-facebook-url={FACEBOOK_URL}>
   <p class="my-4 text-center text-zinc-600" data-social-status>
     Nalaganje objav...
   </p>
   <div class="text-center text-[0]" data-social-posts></div>
   <div class="h-10" data-social-sentinel aria-hidden="true"></div>
   <template data-social-card>
-    <article class="mb-3 inline-block w-full overflow-hidden rounded-lg bg-white align-top text-sm shadow-lg sm:mx-1 sm:w-56">
+    <article
+      class="mb-3 inline-block w-full overflow-hidden rounded-lg bg-white align-top text-sm shadow-lg sm:mx-1 sm:w-56"
+    >
       <a
         class="block font-normal text-inherit no-underline"
         target="_blank"
@@ -34,7 +40,9 @@
           </span>
         </span>
         <span class="grid gap-2 p-3">
-          <span class="flex items-center justify-between gap-3 text-xs text-zinc-600">
+          <span
+            class="flex items-center justify-between gap-3 text-xs text-zinc-600"
+          >
             <span data-post-date></span>
             <span aria-label="Facebook">
               <svg
@@ -42,14 +50,15 @@
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path d="M14 8.5V6.7c0-.9.28-1.5 1.55-1.5H18V2h-3.18C11.34 2 9.8 3.92 9.8 6.9v1.6H7v3.62h2.8V22H14v-9.88h3.35l.5-3.62H14Z"></path>
+                <path
+                  d="M14 8.5V6.7c0-.9.28-1.5 1.55-1.5H18V2h-3.18C11.34 2 9.8 3.92 9.8 6.9v1.6H7v3.62h2.8V22H14v-9.88h3.35l.5-3.62H14Z"
+                ></path>
               </svg>
             </span>
           </span>
           <span
             class="line-clamp-5 text-center leading-relaxed whitespace-pre-line text-zinc-600"
-            data-post-text
-          ></span>
+            data-post-text></span>
         </span>
       </a>
     </article>
@@ -60,7 +69,6 @@
   const API = "https://api.taggbox.com/embed";
   const WALL_ID = "155285";
   const PAGE_SIZE = 12;
-  const FALLBACK_URL = "https://www.facebook.com/pgdskofljica";
 
   const root = document.querySelector("[data-social-feed]");
   const status = root.querySelector("[data-social-status]");
@@ -127,7 +135,7 @@
     if (!text && !src) return null;
 
     const card = template.content.firstElementChild.cloneNode(true);
-    card.querySelector("a").href = post.link || FALLBACK_URL;
+    card.querySelector("a").href = post.link || root.dataset.facebookUrl;
     card.querySelector("[data-post-date]").textContent = new Date(
       post.createdAt * 1000,
     ).toLocaleDateString("sl-SI");

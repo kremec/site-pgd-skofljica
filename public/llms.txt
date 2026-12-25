@@ -1,0 +1,11 @@
+# PGD Škofljica
+
+> Prostovoljno gasilsko društvo Škofljica je osrednje gasilsko društvo v občini Škofljica. Deluje od leta 1898.
+
+## Društvo
+
+- [O nas in novice](https://www.pgd-skofljica.si/): Območje delovanja, naloge in objave društva.
+- [Zgodovina](https://www.pgd-skofljica.si/history/): Razvoj društva od ustanovitve do danes.
+- [Vozni park](https://www.pgd-skofljica.si/vehicles/): Operativna vozila in vozila skozi čas.
+- [Mladina](https://www.pgd-skofljica.si/youth/): Termini vaj, kontakti mentorjev in fotografije.
+- [Kontakt](https://www.pgd-skofljica.si/contact/): Kontaktni podatki in lokacija društva.

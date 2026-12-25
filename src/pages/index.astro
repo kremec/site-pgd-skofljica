@@ -1,6 +1,7 @@
 ---
 import LightboxImage from "@/components/LightboxImage.astro";
 import SocialMediaWidget from "@/components/SocialMediaWidget.astro";
+import { SITE_TITLE } from "@/const/names";
 import Page from "@/layouts/Page.astro";
 import logo from "@/assets/images/brand/PGD_logo_znak.webp";
 import operativa from "@/assets/images/home/operativa.webp";
@@ -8,17 +9,20 @@ import operativa from "@/assets/images/home/operativa.webp";
 import { Image } from "astro:assets";
 ---
 
-<Page>
-  <section class="mx-auto max-w-screen-2xl px-4 py-10 after:clear-both after:block after:content-[''] sm:px-6 lg:px-8">
-    <div class="mx-auto mb-10 w-full max-w-4xl lg:float-left lg:mr-10 lg:max-w-xl">
+<Page title={SITE_TITLE}>
+  <section
+    class="mx-auto max-w-screen-2xl px-4 py-10 after:clear-both after:block after:content-[''] sm:px-6 lg:px-8"
+  >
+    <div
+      class="mx-auto mb-10 w-full max-w-4xl lg:float-left lg:mr-10 lg:max-w-xl"
+    >
       <div class="flex items-center gap-4 text-center">
         <Image
           src={logo}
           alt="Znak PGD Škofljica"
           width={128}
           class="w-20 sm:w-32"
-          loading="eager"
-          decoding="async"
+          priority
         />
         <h1 class="text-2xl leading-tight font-black md:text-4xl">
           Prostovoljno gasilsko
@@ -31,6 +35,7 @@ import { Image } from "astro:assets";
 
       <LightboxImage
         src={operativa}
+        priority
         alt="Operativni gasilci PGD Škofljica"
         class="rounded-lg bg-white shadow-lg"
         sizes="(min-width: 1024px) 36rem, 100vw"

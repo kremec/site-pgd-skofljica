@@ -4,7 +4,12 @@ import { SITE_TITLE } from "@/const/names";
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-zinc-200 bg-white">
+<footer
+  class:list={[
+    "border-t border-zinc-200 bg-white",
+    Astro.url.pathname === "/" && "bottom-0 has-focus-visible:sticky",
+  ]}
+>
   <div class="mx-auto flex min-h-16 max-w-screen-2xl flex-wrap items-center justify-between gap-x-4 px-4 py-2 text-sm sm:px-6 lg:px-8">
     <small class="text-sm">
       {SITE_TITLE} © {year}

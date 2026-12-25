@@ -4,8 +4,9 @@ import { FACEBOOK_URL } from "@/const/names";
 
 <div class="mt-4 w-full" data-social-feed>
   <div class="text-center text-[0]" data-social-posts></div>
+  <div data-social-sentinel></div>
   <a
-    class="inline-block py-3 underline underline-offset-4"
+    class="inline-block rounded-lg px-4 py-3 underline underline-offset-4 focus-visible:sticky focus-visible:bottom-2 focus-visible:bg-white focus-visible:shadow-lg"
     href={FACEBOOK_URL}
     target="_blank"
     rel="noopener noreferrer"
@@ -71,6 +72,7 @@ import { FACEBOOK_URL } from "@/const/names";
 
   const root = document.querySelector("[data-social-feed]");
   const posts = root.querySelector("[data-social-posts]");
+  const sentinel = root.querySelector("[data-social-sentinel]");
   const facebook = root.querySelector("[data-social-link]");
   const template = root.querySelector("[data-social-card]");
   const seen = new Set();
@@ -179,7 +181,7 @@ import { FACEBOOK_URL } from "@/const/names";
         hasMore = Boolean(result.hasMore);
       } while (
         hasMore &&
-        facebook.getBoundingClientRect().top < innerHeight + 900
+        sentinel.getBoundingClientRect().top < innerHeight + 900
       );
     } catch (error) {
       console.error(error);
@@ -195,5 +197,5 @@ import { FACEBOOK_URL } from "@/const/names";
       if (entry.isIntersecting) loadPosts();
     },
     { rootMargin: "900px" },
-  ).observe(facebook);
+  ).observe(sentinel);
 </script>

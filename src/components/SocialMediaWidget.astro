@@ -2,12 +2,17 @@
 import { FACEBOOK_URL } from "@/const/names";
 ---
 
-<div class="mt-4 w-full" data-social-feed data-facebook-url={FACEBOOK_URL}>
-  <p class="my-4 text-center text-zinc-600" data-social-status>
-    Nalaganje objav...
-  </p>
+<div class="mt-4 w-full" data-social-feed>
   <div class="text-center text-[0]" data-social-posts></div>
-  <div class="h-10" data-social-sentinel aria-hidden="true"></div>
+  <a
+    class="inline-block py-3 underline underline-offset-4"
+    href={FACEBOOK_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-social-link
+  >
+    Objave na Facebooku
+  </a>
   <template data-social-card>
     <article class="mb-3 inline-block w-full rounded-lg bg-white align-top text-sm shadow-lg sm:mx-1 sm:w-56">
       <a
@@ -65,9 +70,8 @@ import { FACEBOOK_URL } from "@/const/names";
   const PAGE_SIZE = 12;
 
   const root = document.querySelector("[data-social-feed]");
-  const status = root.querySelector("[data-social-status]");
   const posts = root.querySelector("[data-social-posts]");
-  const sentinel = root.querySelector("[data-social-sentinel]");
+  const facebook = root.querySelector("[data-social-link]");
   const template = root.querySelector("[data-social-card]");
   const seen = new Set();
   const feedTimestamp = Math.floor(Date.now() / 1000);
@@ -133,7 +137,7 @@ import { FACEBOOK_URL } from "@/const/names";
     const date = new Date(post.createdAt * 1000);
     const label = text || post.media.title || date.toLocaleTimeString("sl-SI");
     const day = date.toLocaleDateString("sl-SI");
-    link.href = post.link || root.dataset.facebookUrl;
+    link.href = post.link || facebook.href;
     link.setAttribute(
       "aria-label",
       `Objava na Facebooku, ${day}: ${label.slice(0, 100)}`,
@@ -173,16 +177,13 @@ import { FACEBOOK_URL } from "@/const/names";
         posts.append(cards);
         page += 1;
         hasMore = Boolean(result.hasMore);
-        status.hidden = posts.childElementCount > 0 || !hasMore;
       } while (
         hasMore &&
-        sentinel.getBoundingClientRect().top < innerHeight + 900
+        facebook.getBoundingClientRect().top < innerHeight + 900
       );
     } catch (error) {
       console.error(error);
       hasMore = false;
-      status.hidden = false;
-      status.textContent = "Objav trenutno ni mogoče naložiti.";
     } finally {
       loading = false;
     }
@@ -194,5 +195,5 @@ import { FACEBOOK_URL } from "@/const/names";
       if (entry.isIntersecting) loadPosts();
     },
     { rootMargin: "900px" },
-  ).observe(sentinel);
+  ).observe(facebook);
 </script>

@@ -1,8 +1,8 @@
+import type { ImageMetadata } from "astro";
+
 import history1 from "@/assets/images/history/zgodovina_1.webp";
 import history2 from "@/assets/images/history/zgodovina_2.webp";
 import history3 from "@/assets/images/history/zgodovina_3.webp";
-
-import type { ImageMetadata } from "astro";
 
 interface HistoryEntry {
   period: string;

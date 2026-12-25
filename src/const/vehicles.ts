@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 import ac from "@/assets/images/vehicles/ac.webp";
 import acStaro from "@/assets/images/vehicles/ac_staro.webp";
 import gv1 from "@/assets/images/vehicles/gv1.webp";
@@ -9,8 +11,6 @@ import gvc1635 from "@/assets/images/vehicles/gvc1635.webp";
 import gvm from "@/assets/images/vehicles/gvm.webp";
 import mbStaro1 from "@/assets/images/vehicles/mb_staro1.webp";
 import mbStaro2 from "@/assets/images/vehicles/mb_staro2.webp";
-
-import type { ImageMetadata } from "astro";
 
 interface Vehicle {
   name: string;

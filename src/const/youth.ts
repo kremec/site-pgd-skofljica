@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 import youth1 from "@/assets/images/youth/mladina_1.webp";
 import youth2 from "@/assets/images/youth/mladina_2.webp";
 import youth3 from "@/assets/images/youth/mladina_3.webp";
@@ -6,8 +8,6 @@ import youth5 from "@/assets/images/youth/mladina_5.webp";
 import youth6 from "@/assets/images/youth/mladina_6.webp";
 import youth7 from "@/assets/images/youth/mladina_7.webp";
 import youth8 from "@/assets/images/youth/mladina_8.webp";
-
-import type { ImageMetadata } from "astro";
 
 interface YouthImage {
   img: ImageMetadata;

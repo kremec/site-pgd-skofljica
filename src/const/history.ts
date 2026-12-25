@@ -65,7 +65,7 @@ export const historyEntries: HistoryEntry[] = [
   {
     period: "1960 - 1970",
     paragraphs: [
-      "Ob 60-letnici društva je bil razvit društveni prapor. Lesen stolp so leta 1964 podrli in ga zamenjali z novim, zidanim. Leta 1966 so z električno sireno omogočili hitrejše in zanesljivejše obveščanje članov in drugih ljudi ob nevarnostih. Tudi dolgoletna želja po novem gasilskem avtu se je uresničila. Leta 1968, ko je društvo praznovalo 80 letnico delovanja, je nabavilo in slavnostno prevzelo kombi IMV 1600, super B.",
+      "Ob 60-letnici društva je bil razvit društveni prapor. Lesen stolp so leta 1964 podrli in ga zamenjali z novim, zidanim. Leta 1966 so z električno sireno omogočili hitrejše in zanesljivejše obveščanje članov in drugih ljudi ob nevarnostih. Tudi dolgoletna želja po novem gasilskem avtu se je uresničila. Leta 1968, ko je društvo praznovalo 70-letnico delovanja, je nabavilo in slavnostno prevzelo kombi IMV 1600, super B.",
       "Ilova brizgalna je postajala premajhna, premalo vode je bilo za srednjevelike in večje požare in verižno napajanje. Kljub denarni stiski so kupili prenosno črpalko Rosenbauer, s pretokom vode 800 litrov na minuto.",
     ],
     image: {

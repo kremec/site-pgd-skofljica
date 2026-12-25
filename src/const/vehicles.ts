@@ -72,7 +72,7 @@ export const operativeVehicles: Vehicle[] = [
     name: "Gasilsko vozilo s cisterno (GVC 16/35)",
     image: gvc1635,
     details: [
-      "Podvozje: Marcedes Benz 1324 (1992)",
+      "Podvozje: Mercedes Benz 1324 (1992)",
       "Nadgradnja: Gasilska vozila Pušnik (1997)",
       "Posadka vozila: 1+5",
       "Črpalka: Rosenbauer NH20 - 2000 l/min",
@@ -136,7 +136,7 @@ export const historicVehicles = [
     note: "Od 4 edina ohranjena in delujoča na slovenskem.",
   },
   {
-    name: "Motorna brizgalna R. A. Smrekal",
+    name: "Ročna brizgalna R. A. Smrekal",
     image: mbStaro2,
     details: [
       "Tip: vprežna ročna brizgalna",

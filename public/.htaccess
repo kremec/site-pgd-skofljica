@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?pgd-skofljica\.si$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://www.pgd-skofljica.si%{REQUEST_URI} [R=301,L]
+
+ErrorDocument 404 /404.html
+
+<Files "llms.txt">
+  AddCharset UTF-8 .txt
+</Files>

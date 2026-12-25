@@ -9,3 +9,4 @@
 - [Vozni park](https://www.pgd-skofljica.si/vehicles/): Operativna vozila in vozila skozi čas.
 - [Mladina](https://www.pgd-skofljica.si/youth/): Termini vaj, kontakti mentorjev in fotografije.
 - [Kontakt](https://www.pgd-skofljica.si/contact/): Kontaktni podatki in lokacija društva.
+- [Politika zasebnosti](https://www.pgd-skofljica.si/privacy/): Podatki o nalaganju objav in zemljevida ter stik za vprašanja o zasebnosti.

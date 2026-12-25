@@ -19,17 +19,17 @@
     "prepare": "git config --local include.path ../.githooks/.gitconfig"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@lucide/astro": "^1.34.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.0",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/sitemap": "^3.7.8",
+    "@lucide/astro": "^1.96.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "prettier": "3.8.1",
-    "prettier-plugin-astro": "0.14.1",
-    "typescript": "^6.0.0"
+    "@astrojs/check": "^0.9.12",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "css-select": "^7.0.0",

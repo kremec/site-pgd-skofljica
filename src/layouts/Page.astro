@@ -1,5 +1,6 @@
 ---
 import logo from "@/assets/images/brand/PGD_logo_znak.webp";
+import Footer from "@/components/Footer.astro";
 import TopNavigation from "@/components/TopNavigation.astro";
 import {
   CONTACT_EMAIL,
@@ -56,14 +57,12 @@ const organization = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    {
-      !noindex && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(organization)}
-        />
-      )
-    }
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(organization).replace(/</g, "\\u003c")}
+      />
+    )}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_TITLE} />
@@ -84,14 +83,17 @@ const organization = {
     <meta name="twitter:image:alt" content={ORGANIZATION_NAME} />
   </head>
 
-  <body class="bg-[#f4f4f4] font-sans text-[#2b2b2b]">
+  <body class="flex min-h-screen flex-col bg-paper font-sans text-ink">
     <a
       class="fixed top-4 left-4 z-100 -translate-y-24 bg-white px-4 py-3 font-bold focus-visible:translate-y-0"
-      href="#main-content">Preskoči na vsebino</a
+      href="#main-content"
     >
+      Preskoči na vsebino
+    </a>
     <TopNavigation />
-    <main id="main-content">
+    <main id="main-content" class="grow">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

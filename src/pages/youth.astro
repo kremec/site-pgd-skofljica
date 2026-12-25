@@ -1,7 +1,12 @@
 ---
 import LightboxImage from "@/components/LightboxImage.astro";
 import { youthImages } from "@/const/youth";
-import { SITE_TITLE } from "@/const/names";
+import {
+  SITE_TITLE,
+  YOUTH_EMAIL,
+  YOUTH_EMAIL_LINK,
+  YOUTH_MENTOR,
+} from "@/const/names";
 import Page from "@/layouts/Page.astro";
 ---
 
@@ -11,9 +16,7 @@ import Page from "@/layouts/Page.astro";
 >
   <section class="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-7xl">
-      <h1
-        class="mb-5 text-center text-4xl leading-tight font-extrabold md:text-5xl"
-      >
+      <h1 class="mb-5 text-center text-4xl leading-tight font-extrabold md:text-5xl">
         Mladina
       </h1>
 
@@ -29,11 +32,15 @@ import Page from "@/layouts/Page.astro";
         <p>
           <strong>Kontakti mentorjev:</strong>
           <br />
-          Gašper Vešligaj:
-          <a href="tel:+38640379212">+386 40 379 212</a>
+          {YOUTH_MENTOR.name}:{" "}
+          <a class="underline underline-offset-4" href={YOUTH_MENTOR.phoneLink}>
+            {YOUTH_MENTOR.phone}
+          </a>
           <br />
-          Mail:{" "}
-          <a href="mailto:mladina@pgd-skofljica.si">mladina@pgd-skofljica.si</a>
+          E-pošta:{" "}
+          <a class="underline underline-offset-4" href={YOUTH_EMAIL_LINK}>
+            {YOUTH_EMAIL}
+          </a>
         </p>
         <p>
           <strong>Tedensko srečanje mladine:</strong>
@@ -53,20 +60,18 @@ import Page from "@/layouts/Page.astro";
       <div class="my-5 border-t border-zinc-200"></div>
 
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
-        {
-          youthImages.map((item) => (
-            <figure class="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-lg bg-white shadow-lg">
-              <LightboxImage
-                src={item.img}
-                alt={item.title}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              />
-              <figcaption class="px-3 py-3 text-center font-bold text-zinc-600">
-                {item.title}
-              </figcaption>
-            </figure>
-          ))
-        }
+        {youthImages.map((item) => (
+          <figure class="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-lg bg-white shadow-lg">
+            <LightboxImage
+              src={item.img}
+              alt={item.title}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            />
+            <figcaption class="px-3 py-3 text-center font-bold text-zinc-600">
+              {item.title}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>

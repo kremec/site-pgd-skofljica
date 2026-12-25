@@ -1,0 +1,41 @@
+---
+import { CONTACT_EMAIL, CONTACT_EMAIL_LINK, SITE_TITLE } from "@/const/names";
+import Page from "@/layouts/Page.astro";
+---
+
+<Page
+  title={`Politika zasebnosti | ${SITE_TITLE}`}
+  description="Kako se na spletni strani PGD Škofljica nalagajo objave s Facebooka in zemljevid ter kam se lahko obrnete z vprašanji o zasebnosti."
+>
+  <article class="mx-auto max-w-3xl space-y-8 px-4 py-10 leading-relaxed sm:px-6 lg:px-8">
+    <h1 class="text-4xl leading-tight font-extrabold md:text-5xl">
+      Politika zasebnosti
+    </h1>
+    <section class="space-y-2">
+      <h2 class="text-2xl font-extrabold">Novice in objave</h2>
+      <p>
+        Na naslovnici brskalnik prek storitve Taggbox samodejno naloži objave z
+        naše strani na Facebooku. Ko se pomikate po strani, se lahko naložijo
+        dodatne objave. Če izberete objavo, se ta odpre na Facebooku.
+      </p>
+    </section>
+    <section class="space-y-2">
+      <h2 class="text-2xl font-extrabold">Zemljevid</h2>
+      <p>
+        Na strani s kontaktnimi podatki je vgrajen zemljevid Google Maps. Ko se
+        zemljevid naloži, se brskalnik poveže z Googlom.
+      </p>
+    </section>
+    <section class="space-y-2">
+      <h2 class="text-2xl font-extrabold">Podatki in stik</h2>
+      <p>
+        Ob nalaganju zunanjih vsebin ponudniki prejmejo vaš naslov IP in podatke
+        o brskalniku. Za vprašanja o zasebnosti nam pišite na{" "}
+        <a class="underline underline-offset-4" href={CONTACT_EMAIL_LINK}>
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </p>
+    </section>
+  </article>
+</Page>

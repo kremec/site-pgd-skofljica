@@ -1,10 +1,19 @@
 ---
 import LightboxImage from "@/components/LightboxImage.astro";
+import {
+  SITE_TITLE,
+  YOUTH_EMAIL,
+  YOUTH_EMAIL_LINK,
+  YOUTH_MENTOR,
+} from "@/const/names";
 import { youthImages } from "@/const/youth";
 import Page from "@/layouts/Page.astro";
 ---
 
-<Page title="Mladina | PGD Škofljica">
+<Page
+  title={`Mladina | ${SITE_TITLE}`}
+  description="Termini gasilskih vaj za pionirje, mladince in pripravnike PGD Škofljica, kontakti mentorjev ter fotografije dejavnosti mladine."
+>
   <section class="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-7xl">
       <h1 class="mb-5 text-center text-4xl leading-tight font-extrabold md:text-5xl">
@@ -23,11 +32,15 @@ import Page from "@/layouts/Page.astro";
         <p>
           <strong>Kontakti mentorjev:</strong>
           <br />
-          Gašper Vešligaj:
-          <a href="tel:+38640379212">+386 40 379 212</a>
+          {YOUTH_MENTOR.name}:{" "}
+          <a class="underline underline-offset-4" href={YOUTH_MENTOR.phoneLink}>
+            {YOUTH_MENTOR.phone}
+          </a>
           <br />
-          Mail:{" "}
-          <a href="mailto:mladina@pgd-skofljica.si">mladina@pgd-skofljica.si</a>
+          E-pošta:{" "}
+          <a class="underline underline-offset-4" href={YOUTH_EMAIL_LINK}>
+            {YOUTH_EMAIL}
+          </a>
         </p>
         <p>
           <strong>Tedensko srečanje mladine:</strong>

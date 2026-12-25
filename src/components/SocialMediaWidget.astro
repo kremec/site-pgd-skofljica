@@ -1,16 +1,19 @@
-<div class="mt-4 w-full" data-social-feed>
+---
+import { FACEBOOK_URL } from "@/const/names";
+---
+
+<div class="mt-4 w-full" data-social-feed data-facebook-url={FACEBOOK_URL}>
   <p class="my-4 text-center text-zinc-600" data-social-status>
     Nalaganje objav...
   </p>
   <div class="text-center text-[0]" data-social-posts></div>
   <div class="h-10" data-social-sentinel aria-hidden="true"></div>
   <template data-social-card>
-    <article class="mb-3 inline-block w-full overflow-hidden rounded-lg bg-white align-top text-sm shadow-lg sm:mx-1 sm:w-56">
+    <article class="mb-3 inline-block w-full rounded-lg bg-white align-top text-sm shadow-lg sm:mx-1 sm:w-56">
       <a
-        class="block font-normal text-inherit no-underline"
+        class="block overflow-hidden rounded-lg font-normal text-inherit no-underline focus-visible:outline-brand"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Odpri objavo na Facebooku"
       >
         <span class="relative block bg-zinc-200">
           <img
@@ -60,7 +63,6 @@
   const API = "https://api.taggbox.com/embed";
   const WALL_ID = "155285";
   const PAGE_SIZE = 12;
-  const FALLBACK_URL = "https://www.facebook.com/pgdskofljica";
 
   const root = document.querySelector("[data-social-feed]");
   const status = root.querySelector("[data-social-status]");
@@ -127,10 +129,16 @@
     if (!text && !src) return null;
 
     const card = template.content.firstElementChild.cloneNode(true);
-    card.querySelector("a").href = post.link || FALLBACK_URL;
-    card.querySelector("[data-post-date]").textContent = new Date(
-      post.createdAt * 1000,
-    ).toLocaleDateString("sl-SI");
+    const link = card.querySelector("a");
+    const date = new Date(post.createdAt * 1000);
+    const label = text || post.media.title || date.toLocaleTimeString("sl-SI");
+    const day = date.toLocaleDateString("sl-SI");
+    link.href = post.link || root.dataset.facebookUrl;
+    link.setAttribute(
+      "aria-label",
+      `Objava na Facebooku, ${day}: ${label.slice(0, 100)}`,
+    );
+    card.querySelector("[data-post-date]").textContent = day;
     card.querySelector("[data-post-text]").textContent = text;
 
     const image = card.querySelector("img");

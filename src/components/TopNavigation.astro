@@ -5,16 +5,18 @@ import {
   Mail,
   Menu,
   Truck,
-} from "lucide-astro";
+} from "@lucide/astro";
+
+import { SITE_TITLE } from "@/const/names";
 
 const navItems = [
-  ["/history", "Zgodovina", CalendarDays],
-  ["/vehicles", "Vozni park", Truck],
-  ["/youth", "Mladina", FireExtinguisher],
-  ["/contact", "Kontakt", Mail],
+  ["/history/", "Zgodovina", CalendarDays],
+  ["/vehicles/", "Vozni park", Truck],
+  ["/youth/", "Mladina", FireExtinguisher],
+  ["/contact/", "Kontakt", Mail],
 ] as const;
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <header class="sticky top-0 z-20 border-b border-zinc-200 bg-white/95 shadow-sm backdrop-blur">
@@ -28,16 +30,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     >
       <a
         class:list={[
-          "inline-flex min-w-0 flex-auto items-center px-4 text-lg font-extrabold whitespace-nowrap text-zinc-800 no-underline hover:text-red-900 lg:flex-none lg:px-2 lg:pr-6 lg:text-base",
-          currentPath === "/" && "text-red-900",
+          "inline-flex min-w-0 flex-auto items-center px-4 text-lg font-extrabold whitespace-nowrap no-underline hover:text-brand focus-visible:text-brand lg:flex-none lg:px-2 lg:pr-6 lg:text-base",
+          currentPath === "/" ? "text-brand" : "text-zinc-800",
         ]}
         href="/"
         aria-current={currentPath === "/" ? "page" : undefined}
       >
-        PGD ŠKOFLJICA
+        {SITE_TITLE.toUpperCase()}
       </a>
       <button
-        class="grid size-14 cursor-pointer place-items-center border-0 bg-transparent p-0 text-zinc-800 hover:text-red-900 lg:hidden"
+        class="grid size-14 cursor-pointer place-items-center border-0 bg-transparent p-0 text-zinc-800 hover:text-brand focus-visible:text-brand lg:hidden"
         type="button"
         aria-label="Odpri navigacijo"
         aria-controls="site-menu"
@@ -60,8 +62,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
           <li>
             <a
               class:list={[
-                "flex min-h-16 items-center gap-3 border-b border-zinc-200 px-4 py-2 text-sm font-bold text-zinc-700 no-underline hover:text-red-900 lg:inline-flex lg:h-full lg:min-h-0 lg:gap-2 lg:border-r lg:border-b-0 lg:px-5 lg:py-0",
-                active && "text-red-900",
+                "flex min-h-16 items-center gap-3 border-b border-zinc-200 px-4 py-2 text-sm font-bold no-underline hover:text-brand focus-visible:text-brand lg:inline-flex lg:h-full lg:min-h-0 lg:gap-2 lg:border-r lg:border-b-0 lg:px-5 lg:py-0",
+                active ? "text-brand" : "text-zinc-700",
               ]}
               href={path}
               aria-current={active ? "page" : undefined}
@@ -105,7 +107,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (
+        event.key === "Escape" &&
+        button.getAttribute("aria-expanded") === "true"
+      ) {
+        setOpen(false);
+        button.focus();
+      }
     });
   });
 </script>

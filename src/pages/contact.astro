@@ -1,8 +1,18 @@
 ---
+import {
+  COMMANDER,
+  CONTACT_EMAIL,
+  CONTACT_EMAIL_LINK,
+  PRESIDENT,
+  SITE_TITLE,
+} from "@/const/names";
 import Page from "@/layouts/Page.astro";
 ---
 
-<Page title="Kontakt | PGD Škofljica">
+<Page
+  title={`Kontakt | ${SITE_TITLE}`}
+  description="Kontaktni podatki predsednika in poveljnika PGD Škofljica, e-poštni naslov društva in lokacija gasilskega doma na zemljevidu."
+>
   <section class="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-7xl">
       <h1 class="mb-5 text-center text-4xl leading-tight font-extrabold md:text-5xl">
@@ -11,23 +21,31 @@ import Page from "@/layouts/Page.astro";
 
       <div class="mb-6 grid items-start gap-5 text-center lg:grid-cols-3">
         <p>
-          Spletna stran:
-          <a href="https://www.pgd-skofljica.si">pgd-skofljica.si</a>
+          Spletna stran:{" "}
+          <a class="underline underline-offset-4" href="/">
+            pgd-skofljica.si
+          </a>
           <br />
           E-pošta:{" "}
-          <a href="mailto:pgdskofljica@siol.net">pgdskofljica@siol.net</a>
+          <a class="underline underline-offset-4" href={CONTACT_EMAIL_LINK}>
+            {CONTACT_EMAIL}
+          </a>
         </p>
         <p>
           Predsednik:
           <br />
-          Franc Kraškovic:
-          <a href="tel:+38631826200">+386 31 826 200</a>
+          {PRESIDENT.name}:{" "}
+          <a class="underline underline-offset-4" href={PRESIDENT.phoneLink}>
+            {PRESIDENT.phone}
+          </a>
         </p>
         <p>
           Poveljnik:
           <br />
-          Matic Trtnik:
-          <a href="tel:+38641561934">+386 41 561 934</a>
+          {COMMANDER.name}:{" "}
+          <a class="underline underline-offset-4" href={COMMANDER.phoneLink}>
+            {COMMANDER.phone}
+          </a>
         </p>
       </div>
 

@@ -1,8 +1,13 @@
 ---
+import { SITE_TITLE } from "@/const/names";
 import Page from "@/layouts/Page.astro";
 ---
 
-<Page title="Stran ni najdena | PGD Škofljica">
+<Page
+  title={`Stran ni najdena | ${SITE_TITLE}`}
+  description="Iskana stran ne obstaja. Vrnite se na začetno stran PGD Škofljica."
+  noindex
+>
   <section class="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-5xl text-center">
       <h1 class="mb-5 text-4xl leading-tight font-extrabold md:text-5xl">
@@ -10,7 +15,9 @@ import Page from "@/layouts/Page.astro";
       </h1>
       <p>Iskana stran ne obstaja. Vrnite se na začetno stran PGD Škofljica.</p>
       <p>
-        <a href="/">Nazaj domov</a>
+        <a class="underline underline-offset-4" href="/">
+          Nazaj domov
+        </a>
       </p>
     </div>
   </section>

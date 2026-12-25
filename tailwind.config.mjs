@@ -1,8 +1,15 @@
+import colors from "tailwindcss/colors";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
+      colors: {
+        brand: colors.red[900],
+        paper: "#f4f4f4",
+        ink: "#2b2b2b",
+      },
       fontFamily: {
         sans: [
           "system-ui",

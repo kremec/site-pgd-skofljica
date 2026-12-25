@@ -1,4 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
-bun run verify
+bunx --no-install oxfmt --check
+bunx --no-install oxlint --deny-warnings
+bunx --no-install astro check
+bun run build
+node scripts/report-size.mjs

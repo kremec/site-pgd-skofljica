@@ -1,49 +1,100 @@
 ---
-import "@/styles/global.css";
-import TopNavigation from "@/components/TopNavigation.astro";
 import logo from "@/assets/images/brand/PGD_logo_znak.webp";
+import Footer from "@/components/Footer.astro";
+import TopNavigation from "@/components/TopNavigation.astro";
+import {
+  CONTACT_EMAIL,
+  FACEBOOK_URL,
+  ORGANIZATION_NAME,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "@/const/names";
+
+import "@/styles/global.css";
 
 interface Props {
-  title?: string;
+  title: string;
   description?: string;
-  image?: string;
+  noindex?: boolean;
 }
 
-const {
-  title = "PGD Škofljica",
-  description = "Prostovoljno gasilsko društvo Škofljica, osrednje gasilsko društvo v občini Škofljica.",
-  image = logo.src,
-} = Astro.props;
+const { title, description = SITE_DESCRIPTION, noindex = false } = Astro.props;
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : Astro.url;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = new URL("/social.png", canonicalURL);
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "FireStation",
+  "@id": new URL("/#organization", canonicalURL).href,
+  name: ORGANIZATION_NAME,
+  alternateName: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  url: new URL("/", canonicalURL).href,
+  logo: new URL(logo.src, canonicalURL).href,
+  image: socialImageURL.href,
+  email: CONTACT_EMAIL,
+  foundingDate: "1898",
+  areaServed: "Škofljica",
+  sameAs: [FACEBOOK_URL],
+};
 ---
 
 <!doctype html>
-<html lang="sl">
+<html lang="sl" class="scroll-pt-16 scroll-smooth motion-reduce:scroll-auto">
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(organization).replace(/</g, "\\u003c")}
+      />
+    )}
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="sl_SI" />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ORGANIZATION_NAME} />
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={ORGANIZATION_NAME} />
   </head>
-  <body>
+
+  <body class="flex min-h-screen flex-col bg-paper font-sans text-ink">
+    <a
+      class="fixed top-4 left-4 z-100 -translate-y-24 bg-white px-4 py-3 font-bold focus-visible:translate-y-0"
+      href="#main-content"
+    >
+      Preskoči na vsebino
+    </a>
     <TopNavigation />
-    <main>
+    <main id="main-content" class="grow">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

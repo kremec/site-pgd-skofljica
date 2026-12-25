@@ -16,8 +16,16 @@ It also builds the site and checks the 14 KiB compressed page budget.
 ## Deployment
 
 Pushes to `develop` run verification in GitHub Actions and upload `dist/` over
-FTP to https://www.pgd-skofljica.si/. Include the generated `.htaccess` file:
-Apache uses it for the HTTPS redirect, the custom 404 page and UTF-8 on
-`llms.txt`.
+FTP to https://www.pgd-skofljica.si/. cPanel enforces HTTPS. Keep the host's
+existing `.htaccess` out of the FTP upload. To serve the built 404 page and
+declare UTF-8 for `llms.txt`, merge these directives into the host configuration:
+
+```apache
+ErrorDocument 404 /404.html
+
+<Files "llms.txt">
+  AddCharset UTF-8 .txt
+</Files>
+```
 
 The homepage loads news from Taggbox and the contact page embeds Google Maps.

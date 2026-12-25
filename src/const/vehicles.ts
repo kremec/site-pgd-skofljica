@@ -136,7 +136,7 @@ export const historicVehicles = [
     note: "Od 4 edina ohranjena in delujoča na slovenskem.",
   },
   {
-    name: "Ročna brizgalna R. A. Smrekal",
+    name: "Ročna brizgalna R. A. Smekal",
     image: mbStaro2,
     details: [
       "Tip: vprežna ročna brizgalna",

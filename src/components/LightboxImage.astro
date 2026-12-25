@@ -70,7 +70,7 @@ if (responsiveWidths.length === 0) responsiveWidths.push(src.width);
 </a>
 
 <dialog
-  class="relative m-auto max-h-screen max-w-screen border-0 bg-transparent p-0 backdrop:bg-black/80"
+  class="relative m-auto min-h-17 min-w-17 max-h-screen max-w-screen border-0 bg-transparent p-0 text-white backdrop:bg-black/80"
   aria-label="Povečana slika"
   data-lightbox-dialog
 >
@@ -83,7 +83,7 @@ if (responsiveWidths.length === 0) responsiveWidths.push(src.width);
       &times;
     </button>
   </form>
-  <img class="block max-h-screen max-w-screen rounded-md" alt="" />
+  <img class="block max-h-screen max-w-screen rounded-md" alt={alt} />
 </dialog>
 
 <script>
@@ -109,8 +109,14 @@ if (responsiveWidths.length === 0) responsiveWidths.push(src.width);
       return;
     }
 
-    preview.src = link.href;
-    preview.alt = image.alt;
+    if (preview.src !== link.href) {
+      const original = preview.cloneNode() as HTMLImageElement;
+      original.addEventListener("load", () => preview.replaceWith(original), {
+        once: true,
+      });
+      original.src = link.href;
+      preview.src = image.currentSrc;
+    }
     dialog.showModal();
   });
 </script>

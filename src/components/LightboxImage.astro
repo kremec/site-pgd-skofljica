@@ -43,9 +43,8 @@ const {
 </a>
 
 <dialog
-  class="relative m-auto min-h-17 min-w-17 max-h-screen max-w-screen border-0 bg-transparent p-0 text-white backdrop:bg-black/80"
+  class="m-auto min-h-17 min-w-17 max-h-screen max-w-screen border-0 bg-transparent p-0 text-white backdrop:bg-black/80"
   aria-label="Povečana slika"
-  data-lightbox-dialog
 >
   <form method="dialog">
     <button
@@ -60,36 +59,26 @@ const {
 </dialog>
 
 <script>
-  document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    "a[data-lightbox]",
+  )) {
+    const dialog = link.nextElementSibling as HTMLDialogElement;
 
-    const link = event.target.closest<HTMLAnchorElement>("a[data-lightbox]");
-    if (!link) {
-      if (event.target instanceof HTMLDialogElement) event.target.close();
-      return;
-    }
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      dialog.showModal();
 
-    event.preventDefault();
+      const preview = dialog.querySelector("img")!;
+      if (preview.src === link.href) return;
 
-    const dialog = link.nextElementSibling;
-    const preview = dialog?.querySelector("img");
-    const image = link.querySelector("img");
-    if (
-      !(dialog instanceof HTMLDialogElement) ||
-      !(preview instanceof HTMLImageElement) ||
-      !(image instanceof HTMLImageElement)
-    ) {
-      return;
-    }
-
-    if (preview.src !== link.href) {
+      preview.src = link.querySelector("img")!.currentSrc;
       const original = preview.cloneNode() as HTMLImageElement;
-      original.addEventListener("load", () => preview.replaceWith(original), {
-        once: true,
-      });
+      original.onload = () => preview.replaceWith(original);
       original.src = link.href;
-      preview.src = image.currentSrc;
-    }
-    dialog.showModal();
-  });
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
 </script>

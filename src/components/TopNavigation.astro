@@ -19,18 +19,16 @@ const navItems = [
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
-<header class="sticky top-0 z-20 border-b border-zinc-200 bg-white/95 shadow-sm backdrop-blur">
+<header class="sticky top-0 z-20 border-b border-zinc-200 bg-white/95 shadow-sm backdrop-blur max-lg:noscript:static">
   <nav
-    class="mx-auto max-w-screen-2xl lg:flex lg:min-h-14 lg:items-stretch lg:px-4"
+    class="mx-auto max-w-screen-2xl lg:flex lg:min-h-14 lg:flex-wrap lg:items-stretch lg:px-4"
     aria-label="Glavna navigacija"
+    data-site-nav
   >
-    <div
-      class="flex min-h-14 items-center lg:min-h-0 lg:flex-none lg:items-stretch"
-      data-site-nav
-    >
+    <div class="flex min-h-14 items-center lg:min-h-0 lg:flex-none lg:items-stretch">
       <a
         class:list={[
-          "inline-flex min-w-0 flex-auto items-center px-4 text-lg font-extrabold whitespace-nowrap no-underline hover:text-brand focus-visible:text-brand lg:flex-none lg:px-2 lg:pr-6 lg:text-base",
+          "inline-flex min-w-0 flex-auto items-center px-4 text-[min(1.125rem,7vw)]/7 font-extrabold whitespace-nowrap no-underline hover:text-brand focus-visible:text-brand lg:flex-none lg:px-2 lg:pr-6 lg:text-base",
           currentPath === "/" ? "text-brand" : "text-zinc-800",
         ]}
         href="/"
@@ -39,12 +37,11 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
         {SITE_TITLE.toUpperCase()}
       </a>
       <button
-        class="grid size-14 cursor-pointer place-items-center border-0 bg-transparent p-0 text-zinc-800 hover:text-brand focus-visible:text-brand lg:hidden"
+        class="grid size-14 cursor-pointer place-items-center border-0 bg-transparent p-0 text-zinc-800 hover:text-brand focus-visible:text-brand noscript:hidden lg:hidden"
         type="button"
         aria-label="Odpri navigacijo"
         aria-controls="site-menu"
         aria-expanded="false"
-        data-site-menu-button
       >
         <Menu class="size-5 shrink-0" aria-hidden="true" />
       </button>
@@ -52,8 +49,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 
     <ul
       id="site-menu"
-      class="hidden list-none border-t border-zinc-200 bg-white p-0 lg:flex lg:min-w-0 lg:flex-auto lg:items-stretch lg:border-t-0 lg:border-l"
-      data-site-menu
+      class="hidden list-none border-t border-zinc-200 bg-white p-0 max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-100%)] max-lg:overflow-y-auto max-lg:noscript:static max-lg:noscript:block lg:flex lg:min-w-0 lg:flex-auto lg:items-stretch lg:border-t-0 lg:border-l"
     >
       {navItems.map(([path, label, Icon]) => {
         const active = currentPath === path;
@@ -62,7 +58,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
           <li>
             <a
               class:list={[
-                "flex min-h-16 items-center gap-3 border-b border-zinc-200 px-4 py-2 text-sm font-bold no-underline hover:text-brand focus-visible:text-brand lg:inline-flex lg:h-full lg:min-h-0 lg:gap-2 lg:border-r lg:border-b-0 lg:px-5 lg:py-0",
+                "flex min-h-16 items-center gap-3 border-b border-zinc-200 px-4 py-2 text-sm font-bold no-underline hover:text-brand focus-visible:text-brand max-lg:focus-visible:-outline-offset-2 lg:inline-flex lg:h-full lg:min-h-0 lg:gap-2 lg:border-r lg:border-b-0 lg:px-5 lg:py-0",
                 active ? "text-brand" : "text-zinc-700",
               ]}
               href={path}
@@ -79,41 +75,31 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 </header>
 
 <script>
-  document.querySelectorAll("[data-site-nav]").forEach((nav) => {
-    const button = nav.querySelector<HTMLButtonElement>(
-      "[data-site-menu-button]",
-    );
-    const menu = document.querySelector<HTMLElement>("#site-menu");
-    if (!button || !menu) return;
+  const nav = document.querySelector<HTMLElement>("[data-site-nav]")!;
+  const button = nav.querySelector("button")!;
+  const menu = nav.querySelector<HTMLElement>("#site-menu")!;
 
-    const setOpen = (open: boolean) => {
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute(
-        "aria-label",
-        open ? "Zapri navigacijo" : "Odpri navigacijo",
-      );
-      menu.classList.toggle("hidden", !open);
-      menu.classList.toggle("grid", open);
-    };
+  function setOpen(open: boolean) {
+    button.ariaExpanded = String(open);
+    button.ariaLabel = open ? "Zapri navigacijo" : "Odpri navigacijo";
+    menu.classList.toggle("hidden", !open);
+  }
 
-    button.addEventListener("click", () => {
-      setOpen(button.getAttribute("aria-expanded") !== "true");
-    });
+  button.addEventListener("click", () =>
+    setOpen(button.ariaExpanded !== "true"),
+  );
+  menu.addEventListener("click", () => setOpen(false));
 
-    menu.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) {
-        setOpen(false);
-      }
-    });
+  nav.addEventListener("focusout", ({ relatedTarget }) => {
+    if (relatedTarget instanceof Node && !nav.contains(relatedTarget)) {
+      setOpen(false);
+    }
+  });
 
-    document.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        button.getAttribute("aria-expanded") === "true"
-      ) {
-        setOpen(false);
-        button.focus();
-      }
-    });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && button.ariaExpanded === "true") {
+      setOpen(false);
+      button.focus();
+    }
   });
 </script>

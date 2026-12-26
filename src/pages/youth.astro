@@ -62,11 +62,7 @@ import Page from "@/layouts/Page.astro";
       <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
         {youthImages.map((item) => (
           <figure class="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-lg bg-white shadow-lg">
-            <LightboxImage
-              src={item.img}
-              alt={item.title}
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
+            <LightboxImage src={item.img} alt={item.title} />
             <figcaption class="px-3 py-3 text-center font-bold text-zinc-600">
               {item.title}
             </figcaption>
